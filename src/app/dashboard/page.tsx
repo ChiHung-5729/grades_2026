@@ -3,8 +3,7 @@ import { getSession } from "@/lib/session";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { buildGradeReport } from "@/lib/grading";
 import { logoutAction } from "@/app/actions/auth";
-import { GradeReportView } from "@/components/GradeReportView";
-import { FeedbackSlip } from "@/components/FeedbackSlip";
+import { DashboardTabs } from "@/components/DashboardTabs";
 import { RefreshButton } from "@/components/RefreshButton";
 import type { StudentRecord } from "@/types/database";
 
@@ -49,13 +48,13 @@ export default async function DashboardPage() {
           <h1 className="font-serif-title text-lg font-bold text-[#22201D]">
             資料載入失敗
           </h1>
-          <p className="mt-2 text-xs leading-relaxed text-[#676056]">
+          <p className="mt-2 text-sm leading-relaxed text-[#676056]">
             {loadError ?? "找不到您的學生紀錄，請重新登入。"}
           </p>
           <form action={logoutAction} className="mt-6">
             <button
               type="submit"
-              className="rounded-[2px] bg-[#22201D] px-5 py-2 text-xs font-medium text-[#FAF9F6] hover:bg-[#3A3631]"
+              className="rounded-[2px] bg-[#22201D] px-5 py-2.5 text-sm font-medium text-[#FAF9F6] hover:bg-[#3A3631]"
             >
               返回登入頁
             </button>
@@ -82,14 +81,6 @@ export default async function DashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <a
-              href="#course-feedback"
-              className="py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline"
-            >
-              <span className="sm:hidden">意見回饋</span>
-              <span className="hidden sm:inline">匿名意見回饋</span>
-            </a>
-            <span className="text-[#CFC8BA]">·</span>
             <RefreshButton />
             <span className="text-[#CFC8BA]">·</span>
             <form action={logoutAction}>
@@ -105,9 +96,9 @@ export default async function DashboardPage() {
         <div className="mt-[3px] border-t border-[#22201D]/25" />
       </header>
 
-      {/* 主內容：左側固定總評卷宗 ＋ 右側不對稱成績展頁與匿名回饋聯 */}
+      {/* 主內容：分頁切換（個人成績單 / 課程資訊） */}
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
-        <GradeReportView report={report} footerSlot={<FeedbackSlip />} />
+        <DashboardTabs report={report} />
       </main>
 
       <footer className="mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-[#857D72] sm:px-6">
