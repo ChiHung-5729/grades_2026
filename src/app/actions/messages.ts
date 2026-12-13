@@ -1,50 +1,45 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/session";
 import { getSupabaseServerClient } from "@/lib/supabase";
-import type { MessageRecord, PublicMessage } from "@/types/database";
 
-export interface PostMessageActionState {
+export interface SubmitFeedbackState {
   error?: string;
   success?: boolean;
-  postedMessage?: PublicMessage;
+  submittedAt?: number;
 }
 
-export async function postMessageAction(
-  _prevState: PostMessageActionState,
+export async function submitFeedbackAction(
+  _prevState: SubmitFeedbackState,
   formData: FormData
-): Promise<PostMessageActionState> {
+): Promise<SubmitFeedbackState> {
   const session = await getSession();
   if (!session) {
     return {
-      error: "登入狀態已過期，請重新登入後再發表留言。",
+      error: "登入狀態已失效，請重新登入後再送出回饋。",
     };
   }
 
-  const rawContent = String(formData.get("content") ?? "");
-  const content = rawContent.trim();
-  const isAnonymous = formData.get("isAnonymous") === "on";
+  const content = String(formData.get("content") ?? "").trim();
 
   if (!content) {
     return {
-      error: "請輸入留言內容後再送出。",
+      error: "請先輸入意見回饋內容再送出。",
     };
   }
 
   if (content.length > 1000) {
     return {
-      error: "留言內容請勿超過 1000 字。",
+      error: "回饋內容請控制在 1000 字以內。",
     };
   }
 
   try {
     const supabase = getSupabaseServerClient();
 
-    // 重新確認學生資料，確保紀錄資料庫中最新的真實 student_id 與姓名
     const { data: student, error: studentError } = await supabase
       .from("students")
-      .select("id, name, student_id")
+      .select("id, student_id")
       .eq("id", session.studentUuid)
       .maybeSingle();
 
@@ -54,45 +49,29 @@ export async function postMessageAction(
       };
     }
 
-    const displayName = isAnonymous ? "匿名同學" : student.name.trim();
+    // 一律採匿名寫入，前台不公開顯示，僅供授課教師於資料庫後台查閱
+    const { error: insertError } = await supabase.from("messages").insert({
+      student_id: student.student_id.trim(),
+      display_name: "匿名同學",
+      content,
+      is_visible: true,
+    });
 
-    const { data: inserted, error: insertError } = await supabase
-      .from("messages")
-      .insert({
-        student_id: student.student_id.trim(),
-        display_name: displayName,
-        content,
-        is_visible: true,
-      })
-      .select("id, display_name, content, teacher_reply, created_at")
-      .single();
-
-    if (insertError || !inserted) {
-      console.error("Insert message error:", insertError);
+    if (insertError) {
+      console.error("Insert feedback error:", insertError);
       return {
-        error: "留言發表失敗，請稍後再試。",
+        error: "送出失敗，請稍後再試。",
       };
     }
 
-    const row = inserted as Omit<MessageRecord, "student_id" | "is_visible">;
-
-    revalidatePath("/dashboard");
-
     return {
       success: true,
-      postedMessage: {
-        id: row.id,
-        display_name: row.display_name,
-        content: row.content,
-        teacher_reply: row.teacher_reply ?? null,
-        created_at: row.created_at,
-        is_mine: true,
-      },
+      submittedAt: Date.now(),
     };
   } catch (err) {
-    console.error("Post message unexpected error:", err);
+    console.error("Submit feedback unexpected error:", err);
     return {
-      error: "系統發生錯誤，請稍後再試。",
+      error: "系統發生異常，請稍後再試。",
     };
   }
 }

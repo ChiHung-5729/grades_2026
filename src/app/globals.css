@@ -3,15 +3,16 @@
 @theme inline {
   --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --font-hand: "LXGW WenKai TC", "Caveat", "Patrick Hand", cursive;
   --font-score: "Caveat", "Patrick Hand", "LXGW WenKai TC", cursive;
+  --color-desk: #f3f0e8;
   --color-paper: #faf9f6;
-  --color-paper-card: #fffdf9;
-  --color-ink: #262320;
-  --color-ink-muted: #665e55;
+  --color-sheet: #fffefb;
+  --color-ink: #22201d;
+  --color-ink-muted: #676056;
   --color-red-pen: #d9381e;
-  --color-red-pen-soft: #fdf0ed;
-  --color-line: #e4ddd0;
+  --color-rule: #dcd5c7;
 }
 
 :root {
@@ -23,22 +24,26 @@ html {
 }
 
 body {
-  background-color: #faf9f6;
-  color: #262320;
+  background-color: #f4f1ea;
+  color: #22201d;
   font-family: var(--font-sans);
-  /* 柔和米白紙張 + 極淡筆記本方格線紋理 */
+  /* 極淡的製圖方格底紙紋理 */
   background-image: linear-gradient(
       to right,
-      rgba(181, 168, 148, 0.16) 1px,
+      rgba(160, 148, 130, 0.13) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(181, 168, 148, 0.16) 1px,
+      rgba(160, 148, 130, 0.13) 1px,
       transparent 1px
     );
-  background-size: 28px 28px;
+  background-size: 24px 24px;
   min-height: 100vh;
+}
+
+.font-serif-title {
+  font-family: var(--font-serif);
 }
 
 .font-hand {
@@ -49,34 +54,38 @@ body {
   font-family: var(--font-score);
 }
 
-/* 紙本作業卡片質感 */
-.paper-card {
-  background-color: #fffdf9;
-  border: 1px solid #e4ddd0;
-  box-shadow: 0 2px 6px rgba(45, 36, 24, 0.04),
-    0 10px 24px -12px rgba(45, 36, 24, 0.08);
+/* 實體印刷成績單紙張質感（銳利細邊與自然紙張落影） */
+.paper-sheet {
+  background-color: #faf9f6;
+  border: 1px solid #d9d2c5;
+  box-shadow: 0 1px 2px rgba(34, 32, 29, 0.05),
+    0 12px 30px -16px rgba(34, 32, 29, 0.14);
 }
 
-/* 筆記本橫線紋理（供留言區 / 作業單區塊點綴） */
+/* 橫線筆記紙（回饋聯使用） */
 .notebook-ruled {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 31px,
-    rgba(193, 181, 162, 0.28) 31px,
-    rgba(193, 181, 162, 0.28) 32px
+    rgba(182, 170, 152, 0.34) 31px,
+    rgba(182, 170, 152, 0.34) 32px
+  );
+  background-position: 0 4px;
+}
+
+/* 不計分週次的淡斜線底紋 */
+.unscored-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(176, 166, 150, 0.16) 4px,
+    rgba(176, 166, 150, 0.16) 5px
   );
 }
 
-/* 便利貼質感 */
-.sticky-note {
-  background-color: #fffdf2;
-  border: 1px solid #ece1b4;
-  box-shadow: 0 2px 5px rgba(70, 56, 24, 0.05),
-    2px 6px 14px -8px rgba(70, 56, 24, 0.12);
-}
-
-/* 紅筆批改刪除線 */
+/* 紅筆斜劃刪除線（剔除小作業用） */
 .red-strike {
   position: relative;
   display: inline-block;
@@ -85,23 +94,23 @@ body {
 .red-strike::after {
   content: "";
   position: absolute;
-  left: -6px;
-  right: -6px;
-  top: 52%;
-  height: 2.5px;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  height: 2.2px;
   background-color: #d9381e;
   border-radius: 999px;
-  transform: rotate(-7deg);
-  opacity: 0.92;
+  transform: rotate(-10deg);
+  opacity: 0.9;
   pointer-events: none;
 }
 
-/* 螢光筆標亮（等級制對照表使用） */
+/* 螢光筆標亮（清大等級制對照表使用） */
 .highlighter-row {
   background: linear-gradient(
     90deg,
-    rgba(255, 236, 130, 0.45) 0%,
-    rgba(255, 241, 166, 0.58) 50%,
-    rgba(255, 236, 130, 0.42) 100%
+    rgba(255, 238, 138, 0.5) 0%,
+    rgba(255, 243, 170, 0.62) 55%,
+    rgba(255, 238, 138, 0.45) 100%
   );
 }

@@ -2,7 +2,6 @@
 
 import { useActionState } from "react";
 import { loginAction, type LoginActionState } from "@/app/actions/auth";
-import { BookOpenCheck, Loader2, LogIn, AlertCircle } from "lucide-react";
 
 const initialState: LoginActionState = {};
 
@@ -13,124 +12,98 @@ export function LoginForm() {
   );
 
   return (
-    <div className="paper-card relative w-full max-w-md overflow-hidden rounded-2xl">
-      {/* 紙張頂部紅筆裝訂線 */}
-      <div className="h-1.5 w-full bg-[#D9381E]" />
+    <div className="paper-sheet w-full max-w-[440px] rounded-[3px] px-7 py-9 sm:px-10 sm:py-11">
+      {/* 印刷表頭雙底線 */}
+      <header className="border-b-2 border-[#22201D] pb-4">
+        <p className="font-mono text-[11px] tracking-[0.14em] text-[#787065] uppercase">
+          2026 Semester · Student Grade Inquiry
+        </p>
+        <h1 className="font-serif-title mt-2 text-[22px] leading-snug font-bold tracking-tight text-[#22201D] sm:text-2xl">
+          2026跨領域媒材整合程式設計-成績查詢
+        </h1>
+      </header>
+      <div className="mt-[3px] border-t border-[#22201D]/30" />
 
-      {/* 左側筆記本邊線點綴 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 bottom-0 left-6 hidden w-px bg-[#D9381E]/15 sm:block"
-      />
+      <p className="mt-5 text-xs leading-relaxed text-[#676056]">
+        請填入修課名單登記之姓名、信箱與學號，以檢視個人學期成績紀錄。
+      </p>
 
-      <div className="px-6 py-8 sm:pr-9 sm:pl-11">
-        <div className="mb-6 flex items-start justify-between gap-3">
-          <div>
-            <p className="font-score text-base tracking-wide text-[#D9381E]">
-              Course Grade Sheet
-            </p>
-            <h1 className="font-hand mt-1 text-2xl font-bold tracking-tight text-[#262320] sm:text-3xl">
-              課程成績查詢系統
-            </h1>
-            <p className="mt-1.5 text-sm text-[#665E55]">
-              請輸入修課登記的姓名、信箱與學號登入檢視成績單。
-            </p>
-          </div>
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E4DDD0] bg-[#FAF7F0] text-[#D9381E]">
-            <BookOpenCheck className="h-5 w-5" />
-          </div>
-        </div>
-
-        <form action={formAction} className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="mb-1.5 block text-sm font-medium text-[#262320]"
-            >
-              姓名 <span className="text-[#D9381E]">*</span>
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="例如：王小明"
-              className="w-full rounded-lg border border-[#D8CFC0] bg-white px-3.5 py-2.5 text-sm text-[#262320] placeholder-[#A49B8F] transition focus:border-[#D9381E] focus:ring-2 focus:ring-[#D9381E]/15 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-1.5 block text-sm font-medium text-[#262320]"
-            >
-              電子信箱 <span className="text-[#D9381E]">*</span>
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="例如：student@gapp.nthu.edu.tw"
-              className="w-full rounded-lg border border-[#D8CFC0] bg-white px-3.5 py-2.5 text-sm text-[#262320] placeholder-[#A49B8F] transition focus:border-[#D9381E] focus:ring-2 focus:ring-[#D9381E]/15 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="studentId"
-              className="mb-1.5 block text-sm font-medium text-[#262320]"
-            >
-              學號 <span className="text-[#D9381E]">*</span>
-            </label>
-            <input
-              id="studentId"
-              name="studentId"
-              type="text"
-              required
-              autoComplete="username"
-              placeholder="例如：114012345"
-              className="w-full rounded-lg border border-[#D8CFC0] bg-white px-3.5 py-2.5 text-sm text-[#262320] placeholder-[#A49B8F] transition focus:border-[#D9381E] focus:ring-2 focus:ring-[#D9381E]/15 focus:outline-none"
-            />
-          </div>
-
-          {state.error && (
-            <div
-              role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#D9381E]/35 bg-[#FDF0ED] px-3.5 py-2.5 text-sm text-[#B32813]"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9381E]" />
-              <span>{state.error}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={isPending}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#262320] px-4 py-2.5 text-sm font-medium text-[#FAF9F6] shadow-sm transition hover:bg-[#3A3530] focus:ring-2 focus:ring-[#D9381E]/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
+      <form action={formAction} className="mt-6 space-y-5">
+        <div>
+          <label
+            htmlFor="name"
+            className="block text-xs font-medium tracking-wide text-[#433E38]"
           >
-            {isPending ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                驗證身分中...
-              </>
-            ) : (
-              <>
-                <LogIn className="h-4 w-4" />
-                登入查詢個人成績
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="mt-6 border-t border-dashed border-[#E4DDD0] pt-4 text-xs leading-relaxed text-[#7A7166]">
-          <p>
-            小提示：系統會自動去除前後空白、忽略姓名中間多餘空格，並以小寫比對信箱。若無法登入，請確認是否使用選課系統登記之信箱或於課堂洽詢老師。
-          </p>
+            姓名
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            placeholder="請輸入姓名"
+            className="mt-1.5 w-full rounded-[2px] border border-[#CFC8BA] bg-[#FFFEFC] px-3 py-2.5 text-sm text-[#22201D] placeholder-[#A8A094] transition focus:border-[#22201D] focus:outline-none"
+          />
         </div>
-      </div>
+
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-xs font-medium tracking-wide text-[#433E38]"
+          >
+            電子信箱
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="student@gapp.nthu.edu.tw"
+            className="mt-1.5 w-full rounded-[2px] border border-[#CFC8BA] bg-[#FFFEFC] px-3 py-2.5 text-sm text-[#22201D] placeholder-[#A8A094] transition focus:border-[#22201D] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="studentId"
+            className="block text-xs font-medium tracking-wide text-[#433E38]"
+          >
+            學號
+          </label>
+          <input
+            id="studentId"
+            name="studentId"
+            type="text"
+            required
+            autoComplete="username"
+            placeholder="請輸入學號"
+            className="mt-1.5 w-full rounded-[2px] border border-[#CFC8BA] bg-[#FFFEFC] px-3 py-2.5 font-mono text-sm text-[#22201D] placeholder-[#A8A094] transition focus:border-[#22201D] focus:outline-none"
+          />
+        </div>
+
+        {state.error && (
+          <div
+            role="alert"
+            className="border-l-2 border-[#D9381E] bg-[#FCF3F0] px-3.5 py-2.5 text-xs leading-relaxed text-[#B52812]"
+          >
+            {state.error}
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={isPending}
+          className="mt-2 w-full rounded-[2px] bg-[#22201D] px-4 py-2.5 text-sm font-medium tracking-wide text-[#FAF9F6] transition hover:bg-[#3A3631] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isPending ? "驗證資料中..." : "查閱成績單"}
+        </button>
+      </form>
+
+      <p className="mt-6 border-t border-dashed border-[#DCD5C7] pt-4 text-[11px] leading-relaxed text-[#7E766B]">
+        系統會自動忽略前後空白、姓名中間空格與信箱大小寫。如登入有問題，請於課堂時間直接洽詢老師。
+      </p>
     </div>
   );
 }
