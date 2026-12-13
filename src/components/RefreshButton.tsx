@@ -19,7 +19,7 @@ export function RefreshButton() {
       onClick={handleRefresh}
       disabled={isPending}
       title="重新讀取最新成績"
-      className="text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline disabled:opacity-50"
+      className="py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline disabled:opacity-50"
     >
       {isPending ? "更新中..." : "重新整理"}
     </button>

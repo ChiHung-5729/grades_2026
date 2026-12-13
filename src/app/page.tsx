@@ -13,7 +13,7 @@ export default async function HomePage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
       <LoginForm />
-      <footer className="mt-7 text-center text-[11px] tracking-wide text-[#857D72]">
+      <footer className="mt-7 text-center text-xs tracking-wide text-[#857D72]">
         2026跨領域媒材整合程式設計-成績查詢 · 僅供修課同學個人查閱
       </footer>
     </main>

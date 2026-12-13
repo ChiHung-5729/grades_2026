@@ -73,10 +73,10 @@ export default async function DashboardPage() {
       <header className="mx-auto max-w-6xl px-4 pt-6 pb-5 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#22201D] pb-3">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#7A7267] uppercase">
+            <p className="font-mono text-xs tracking-[0.14em] text-[#7A7267] uppercase">
               2026 Semester · Grade Inquiry
             </p>
-            <h1 className="font-serif-title mt-0.5 text-lg font-bold tracking-tight text-[#22201D] sm:text-xl">
+            <h1 className="font-serif-title mt-0.5 text-xl font-bold tracking-tight text-[#22201D] sm:text-2xl">
               2026跨領域媒材整合程式設計-成績查詢
             </h1>
           </div>
@@ -84,7 +84,7 @@ export default async function DashboardPage() {
           <div className="flex items-center gap-4">
             <a
               href="#course-feedback"
-              className="hidden text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline sm:inline"
+              className="hidden py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline sm:inline"
             >
               匿名意見回饋
             </a>
@@ -94,7 +94,7 @@ export default async function DashboardPage() {
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#D9381E] hover:underline"
+                className="py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#D9381E] hover:underline"
               >
                 登出
               </button>
@@ -109,7 +109,7 @@ export default async function DashboardPage() {
         <GradeReportView report={report} footerSlot={<FeedbackSlip />} />
       </main>
 
-      <footer className="mx-auto mt-12 max-w-6xl px-4 text-center text-[11px] text-[#857D72] sm:px-6">
+      <footer className="mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-[#857D72] sm:px-6">
         2026跨領域媒材整合程式設計-成績查詢 · 成績如有疑問請於課堂上直接向老師確認
       </footer>
     </div>
