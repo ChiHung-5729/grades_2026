@@ -15,12 +15,22 @@ export function getSupabaseServerClient(): SupabaseClient {
     return cachedClient;
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
+  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY?.trim();
 
-  if (!supabaseUrl || !supabaseSecretKey) {
+  if (!rawUrl || !supabaseSecretKey) {
     throw new Error(
       "缺少 Supabase 環境變數，請確認已設定 NEXT_PUBLIC_SUPABASE_URL 與 SUPABASE_SECRET_KEY。"
+    );
+  }
+
+  // 防呆處理：若環境變數誤填包含 /rest/v1/ 等路徑，自動正規化為專案根網址
+  let supabaseUrl = rawUrl;
+  try {
+    supabaseUrl = new URL(rawUrl).origin;
+  } catch {
+    throw new Error(
+      "NEXT_PUBLIC_SUPABASE_URL 格式不正確，請填入完整的 Supabase 專案網址（例如 https://xxxx.supabase.co）。"
     );
   }
 
