@@ -19,15 +19,6 @@ interface GradeReportViewProps {
   footerSlot?: React.ReactNode;
 }
 
-function getTeacherMarginRemark(totalScore: number): string | null {
-  if (totalScore <= 0) return null;
-  if (totalScore >= 90) return "Very good!";
-  if (totalScore >= 80) return "表現很棒!";
-  if (totalScore >= 70) return "穩定進步中";
-  if (totalScore >= 60) return "再多衝一點!";
-  return "課堂記得聊聊";
-}
-
 export function GradeReportView({ report, footerSlot }: GradeReportViewProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -42,7 +33,6 @@ export function GradeReportView({ report, footerSlot }: GradeReportViewProps) {
     letterGrade,
   } = report;
 
-  const teacherRemark = getTeacherMarginRemark(totalScore);
   const isPerfectAttendance =
     !attendance.isZeroed &&
     attendance.absentCount === 0 &&
@@ -133,14 +123,8 @@ export function GradeReportView({ report, footerSlot }: GradeReportViewProps) {
             </div>
             <div className="mt-[3px] border-t border-[#22201D]/30" />
 
-            {/* 老師手繪紅筆總分圈選 + 手寫旁註 */}
+            {/* 老師手繪紅筆總分圈選 */}
             <div className="relative flex flex-col items-center py-6">
-              {teacherRemark && (
-                <span className="font-hand pointer-events-none absolute top-3 right-0 rotate-[7deg] text-sm font-bold text-[#D9381E]/90">
-                  {teacherRemark}
-                </span>
-              )}
-
               <RedPenCircle className="min-w-[188px]">
                 <span className="font-hand text-xs font-bold tracking-widest text-[#D9381E]">
                   目前學期總分
