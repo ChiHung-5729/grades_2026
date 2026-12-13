@@ -69,42 +69,47 @@ export default async function DashboardPage() {
 
   return (
     <div className="min-h-screen pb-16">
-      {/* 精簡書桌頂部操作條 */}
-      <header className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 pt-6 pb-4 sm:px-6">
-        <div className="flex items-center gap-3 text-xs text-[#676056]">
-          <span className="font-serif-title font-semibold text-[#22201D]">
-            2026跨領域媒材整合程式設計-成績查詢
-          </span>
-          <span className="hidden text-[#C4BCB0] sm:inline">|</span>
-          <a
-            href="#course-feedback"
-            className="hidden underline-offset-4 transition hover:text-[#22201D] hover:underline sm:inline"
-          >
-            前往匿名意見回饋
-          </a>
-        </div>
+      {/* 刊頭眉頁（報刊／展覽冊風格雙線頂欄） */}
+      <header className="mx-auto max-w-6xl px-4 pt-6 pb-5 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#22201D] pb-3">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.16em] text-[#7A7267] uppercase">
+              2026 Semester · Grade Inquiry
+            </p>
+            <h1 className="font-serif-title mt-0.5 text-lg font-bold tracking-tight text-[#22201D] sm:text-xl">
+              2026跨領域媒材整合程式設計-成績查詢
+            </h1>
+          </div>
 
-        <div className="flex items-center gap-4">
-          <RefreshButton />
-          <span className="text-[#CFC8BA]">·</span>
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#D9381E] hover:underline"
+          <div className="flex items-center gap-4">
+            <a
+              href="#course-feedback"
+              className="hidden text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline sm:inline"
             >
-              登出
-            </button>
-          </form>
+              匿名意見回饋
+            </a>
+            <span className="hidden text-[#CFC8BA] sm:inline">·</span>
+            <RefreshButton />
+            <span className="text-[#CFC8BA]">·</span>
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                className="text-xs text-[#5E574E] underline-offset-4 transition hover:text-[#D9381E] hover:underline"
+              >
+                登出
+              </button>
+            </form>
+          </div>
         </div>
+        <div className="mt-[3px] border-t border-[#22201D]/25" />
       </header>
 
-      {/* 主內容：單張印刷成績單 + 底部匿名回饋聯 */}
-      <main className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6">
-        <GradeReportView report={report} />
-        <FeedbackSlip />
+      {/* 主內容：左側固定總評卷宗 ＋ 右側不對稱成績展頁與匿名回饋聯 */}
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        <GradeReportView report={report} footerSlot={<FeedbackSlip />} />
       </main>
 
-      <footer className="mx-auto mt-12 max-w-4xl px-4 text-center text-[11px] text-[#857D72] sm:px-6">
+      <footer className="mx-auto mt-12 max-w-6xl px-4 text-center text-[11px] text-[#857D72] sm:px-6">
         2026跨領域媒材整合程式設計-成績查詢 · 成績如有疑問請於課堂上直接向老師確認
       </footer>
     </div>

@@ -39,7 +39,7 @@ export function FeedbackSlip() {
         <div className="flex-1 border-t border-dashed border-[#C8C0B2]" />
       </div>
 
-      <div className="paper-sheet rounded-[3px] px-6 py-7 sm:px-11 sm:py-9">
+      <div className="paper-sheet rounded-[3px] px-6 py-6 sm:px-8 sm:py-7">
         <div className="flex flex-col justify-between gap-2 border-b border-[#DCD5C7] pb-4 sm:flex-row sm:items-baseline">
           <div>
             <p className="font-mono text-[11px] tracking-[0.12em] text-[#7A7267] uppercase">
