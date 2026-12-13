@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- 米白紙張底 -->
+  <rect x="6" y="4" width="52" height="56" rx="4" fill="#FAF9F6" stroke="#CFC8BA" stroke-width="2.5" />
+  <!-- 印刷細橫線 -->
+  <line x1="14" y1="18" x2="50" y2="18" stroke="#22201D" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="14" y1="26" x2="36" y2="26" stroke="#C8C0B2" stroke-width="2" stroke-linecap="round" />
+  <line x1="14" y1="34" x2="34" y2="34" stroke="#C8C0B2" stroke-width="2" stroke-linecap="round" />
+  <line x1="14" y1="42" x2="48" y2="42" stroke="#C8C0B2" stroke-width="2" stroke-linecap="round" />
+  <line x1="14" y1="50" x2="42" y2="50" stroke="#C8C0B2" stroke-width="2" stroke-linecap="round" />
+  <!-- 右下紅筆手繪批改圈與勾 -->
+  <path d="M 38 25 C 48 24, 54 31, 53 39 C 52 47, 43 51, 35 49 C 27 47, 24 40, 26 33 C 28 27, 35 24, 44 26" stroke="#D9381E" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 33 38 L 38 42.5 L 47 32.5" stroke="#D9381E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

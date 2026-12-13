@@ -1,12 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { loginAction, type LoginActionState } from "@/app/actions/auth";
 import { HandWavyUnderline } from "@/components/HandMarks";
 
 const initialState: LoginActionState = {};
 
 export function LoginForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [studentId, setStudentId] = useState("");
+
   const [state, formAction, isPending] = useActionState(
     loginAction,
     initialState
@@ -37,7 +41,7 @@ export function LoginForm() {
         請在下方底線填寫修課登記的姓名、信箱與學號，即可查閱個人成績紀錄。
       </p>
 
-      {/* 仿紙本底線手寫填入表單 */}
+      {/* 仿紙本底線手寫填入表單（登入失敗時保留原輸入內容，方便直接修正） */}
       <form action={formAction} className="mt-6 space-y-5">
         <div>
           <label
@@ -52,6 +56,8 @@ export function LoginForm() {
             type="text"
             required
             autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             placeholder="例如：王小明"
             className="font-hand mt-1 w-full border-0 border-b border-[#B8B0A2] bg-transparent px-1 py-2 text-xl text-[#1F3552] placeholder-[#B0A79B] transition focus:border-[#D9381E] focus:outline-none"
           />
@@ -70,6 +76,8 @@ export function LoginForm() {
             type="email"
             required
             autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="student@gapp.nthu.edu.tw"
             className="font-hand mt-1 w-full border-0 border-b border-[#B8B0A2] bg-transparent px-1 py-2 text-lg text-[#1F3552] placeholder-[#B0A79B] transition focus:border-[#D9381E] focus:outline-none"
           />
@@ -88,6 +96,8 @@ export function LoginForm() {
             type="text"
             required
             autoComplete="username"
+            value={studentId}
+            onChange={(e) => setStudentId(e.target.value)}
             placeholder="例如：114012345"
             className="font-score mt-1 w-full border-0 border-b border-[#B8B0A2] bg-transparent px-1 py-1.5 text-2xl tracking-wide text-[#1F3552] placeholder-[#B0A79B] transition focus:border-[#D9381E] focus:outline-none"
           />

@@ -334,19 +334,22 @@ export function GradeReportView({ report, footerSlot }: GradeReportViewProps) {
           </div>
 
           <div className="mt-5 grid grid-cols-2 border-t border-l border-[#CFC8BA] bg-[#FFFEFB] sm:grid-cols-5">
-            {homework.items.map((hw) => {
+            {homework.items.map((hw, idx) => {
               const tickRatio = Math.min(
                 100,
                 Math.max(0, (hw.score / 10) * 100)
               );
               const isFullTen = !hw.isDropped && hw.score >= 10;
+              const isOrphanLastOnMobile =
+                homework.items.length % 2 === 1 &&
+                idx === homework.items.length - 1;
 
               return (
                 <div
                   key={hw.key}
                   className={`relative flex flex-col items-center justify-between border-r border-b border-[#CFC8BA] px-3 py-5 text-center ${
                     hw.isDropped ? "bg-[#FBF6F3]" : ""
-                  }`}
+                  } ${isOrphanLastOnMobile ? "col-span-2 sm:col-span-1" : ""}`}
                 >
                   {isFullTen && (
                     <span

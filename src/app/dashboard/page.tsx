@@ -81,14 +81,15 @@ export default async function DashboardPage() {
             </h1>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
             <a
               href="#course-feedback"
-              className="hidden py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline sm:inline"
+              className="py-1 text-sm text-[#5E574E] underline-offset-4 transition hover:text-[#22201D] hover:underline"
             >
-              匿名意見回饋
+              <span className="sm:hidden">意見回饋</span>
+              <span className="hidden sm:inline">匿名意見回饋</span>
             </a>
-            <span className="hidden text-[#CFC8BA] sm:inline">·</span>
+            <span className="text-[#CFC8BA]">·</span>
             <RefreshButton />
             <span className="text-[#CFC8BA]">·</span>
             <form action={logoutAction}>
