@@ -6,6 +6,7 @@ import { buildGradeReport } from "@/lib/grading";
 import { logoutAction } from "@/app/actions/auth";
 import { GradeReportView } from "@/components/GradeReportView";
 import { MessageBoard } from "@/components/MessageBoard";
+import { RefreshButton } from "@/components/RefreshButton";
 import type {
   MessageRecord,
   PublicMessage,
@@ -13,6 +14,7 @@ import type {
 } from "@/types/database";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function DashboardPage() {
   const session = await getSession();
@@ -136,6 +138,8 @@ export default async function DashboardPage() {
                 課程留言板 ({publicMessages.length})
               </a>
             </nav>
+
+            <RefreshButton />
 
             <form action={logoutAction}>
               <button
