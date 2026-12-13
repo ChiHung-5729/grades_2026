@@ -114,3 +114,76 @@ body {
     rgba(255, 238, 138, 0.45) 100%
   );
 }
+
+/* ── 3D 上掀式活頁紙張特效 ── */
+.paper-3d-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 8%;
+}
+
+.paper-3d-sheet {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, box-shadow;
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 460ms ease,
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 460ms ease;
+}
+
+.paper-3d-sheet-dragging {
+  transition: none !important;
+}
+
+/* 右下角自然微翹紙角（可點擊 / 上拉掀開） */
+.paper-corner-curl {
+  position: relative;
+  overflow: hidden;
+}
+
+.paper-corner-curl::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(166, 152, 130, 0.22) 50%,
+    #ebe4d6 52%,
+    #f6f2e9 78%,
+    #dfd6c4 100%
+  );
+  border-top-left-radius: 3px;
+  box-shadow: -2px -2px 6px rgba(34, 32, 29, 0.1);
+  transition: width 260ms ease, height 260ms ease;
+  pointer-events: none;
+}
+
+.paper-corner-curl:hover::before {
+  width: 44px;
+  height: 44px;
+}
+
+/* 紙張頂部打孔裝訂小圓孔 */
+.binder-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 40% 35%,
+    #d5cec0 0%,
+    #ebe6dc 55%,
+    #f4f1ea 100%
+  );
+  box-shadow: inset 0 1px 2px rgba(34, 32, 29, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-3d-sheet {
+    transition-duration: 180ms;
+  }
+}
