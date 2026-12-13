@@ -5,6 +5,7 @@ import {
   submitFeedbackAction,
   type SubmitFeedbackState,
 } from "@/app/actions/messages";
+import { HandWavyUnderline } from "@/components/HandMarks";
 
 const initialState: SubmitFeedbackState = {};
 
@@ -33,9 +34,9 @@ export function FeedbackSlip() {
   return (
     <section id="course-feedback" className="pt-2">
       {/* 虛線撕頁分隔線 */}
-      <div className="mb-6 flex items-center gap-3 text-[11px] tracking-[0.2em] text-[#8E867B]">
+      <div className="mb-5 flex items-center gap-3 text-[11px] tracking-[0.2em] text-[#8E867B]">
         <div className="flex-1 border-t border-dashed border-[#C8C0B2]" />
-        <span>意見回饋聯</span>
+        <span className="font-hand text-xs tracking-widest">✂ 意見回饋聯</span>
         <div className="flex-1 border-t border-dashed border-[#C8C0B2]" />
       </div>
 
@@ -49,8 +50,8 @@ export function FeedbackSlip() {
               匿名課程意見回饋
             </h2>
           </div>
-          <span className="text-xs text-[#787065]">
-            全程匿名送出 · 僅授課教師後台查閱
+          <span className="font-hand text-xs font-bold text-[#8A7E6E]">
+            全程匿名 · 僅老師後台可見
           </span>
         </div>
 
@@ -58,9 +59,12 @@ export function FeedbackSlip() {
           <p>
             歡迎針對本學期的課程內容、教學節奏、教材或實作方向留下想法與建議。送出後內容不會公開顯示，其他同學無法看到彼此的回饋。
           </p>
-          <p className="text-[#8C3B2B]">
-            ※ 本表單僅供課程內容回饋；若對個人成績計算有任何疑問，請於課堂時間直接找老師確認。
-          </p>
+          <div className="pt-0.5">
+            <p className="font-hand text-[13px] font-bold text-[#B52812]">
+              ※ 若對個人成績計算有任何疑問，請於課堂時間直接找老師確認。
+            </p>
+            <HandWavyUnderline className="h-1.5 w-36 opacity-70" />
+          </div>
         </div>
 
         <form action={formAction} className="mt-5">
@@ -78,8 +82,8 @@ export function FeedbackSlip() {
               setContent(e.target.value);
               if (showThankYou) setShowThankYou(false);
             }}
-            placeholder="請寫下對課程內容的建議、心得或希望老師補充的主題..."
-            className="notebook-ruled w-full resize-y rounded-[2px] border border-[#CFC8BA] bg-[#FFFEFB] px-4 py-2.5 text-sm leading-8 text-[#22201D] placeholder-[#A8A094] transition focus:border-[#22201D] focus:outline-none"
+            placeholder="在橫線筆記紙上寫下對課程內容的想法、建議或希望補充的主題..."
+            className="notebook-ruled font-hand w-full resize-y rounded-[2px] border border-[#CFC8BA] bg-[#FFFEFB] px-4 py-2 text-[15px] leading-8 text-[#1F3552] placeholder-[#A8A094] transition focus:border-[#22201D] focus:outline-none"
           />
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -99,7 +103,7 @@ export function FeedbackSlip() {
           {state.error && (
             <div
               role="alert"
-              className="mt-3 border-l-2 border-[#D9381E] bg-[#FCF3F0] px-3.5 py-2 text-xs text-[#B52812]"
+              className="font-hand mt-3 border-l-2 border-[#D9381E] bg-[#FCF3F0] px-3.5 py-2 text-sm text-[#B52812]"
             >
               {state.error}
             </div>
@@ -108,13 +112,13 @@ export function FeedbackSlip() {
           {showThankYou && (
             <div
               role="status"
-              className="mt-4 flex items-center justify-between border border-[#D9381E]/35 bg-[#FDF6F3] px-4 py-3 text-xs text-[#9C2A17]"
+              className="mt-4 flex items-center gap-3 border border-dashed border-[#D9381E]/45 bg-[#FDF6F3] px-4 py-3 text-xs text-[#9C2A17]"
             >
-              <span>
-                <strong className="font-hand text-sm font-bold text-[#D9381E]">
-                  已收到回饋，謝謝你！
-                </strong>{" "}
-                您的匿名意見已傳送至老師後台。
+              <span className="font-hand -rotate-3 rounded-sm border border-[#D9381E] px-2 py-0.5 text-xs font-bold text-[#D9381E]">
+                已收件
+              </span>
+              <span className="font-hand text-sm">
+                已收到您的匿名課程意見回饋，謝謝分享！
               </span>
             </div>
           )}
